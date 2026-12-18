@@ -167,20 +167,27 @@ h1, h2, h3 { font-family: Manrope, 'Segoe UI', sans-serif; }
 .step:last-child .step-mark { color: #85bd91; }
 
 .safety-section { padding: 91px 0 95px; }
-.safety-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 75px; }
-.safety-mark { position: relative; display: grid; min-height: 280px; place-items: center; overflow: hidden; border: 1px solid #e2e6eb; border-radius: 10px; background: linear-gradient(145deg, #fff, #eff2f5); }
-.shield { position: relative; z-index: 2; display: grid; place-items: center; width: 86px; height: 96px; border: 1px solid #d1b66f; border-radius: 39% 39% 48% 48% / 24% 24% 62% 62%; background: linear-gradient(160deg, #fffdf6, #f8f1df); color: #a47d2d; font-size: 30px; box-shadow: 0 10px 28px rgba(155, 124, 54, .12); }
-.shield-ring { position: absolute; width: 185px; height: 185px; border: 1px solid #e2e6eb; border-radius: 50%; }
-.ring-a { width: 235px; height: 235px; border-color: #e9ebee; }
-.ring-b { width: 135px; height: 135px; border-color: #d9e0e6; }
-.safety-copy h2 { color: #18263a; font-size: clamp(32px, 3.4vw, 43px); }
-.safety-copy > p { max-width: 600px; margin: 18px 0 22px; color: #67768a; font-size: 12px; line-height: 1.85; }
-.safety-points { display: grid; gap: 14px; }
-.safety-points > div { display: flex; gap: 10px; align-items: flex-start; }
-.point-check { display: grid; flex: 0 0 auto; place-items: center; width: 20px; height: 20px; border: 1px solid #d9e7dc; border-radius: 50%; background: #eff7f0; color: #518563; font-size: 10px; }
-.safety-points > div > span:last-child { display: flex; flex-direction: column; gap: 3px; }
-.safety-points b { color: #26364a; font-size: 11px; }
-.safety-points small { color: #78869a; font-size: 10px; line-height: 1.55; }
+.approach-grid { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: 75px; }
+.approach-visual { position: relative; display: flex; min-height: 290px; flex-direction: column; justify-content: center; overflow: hidden; padding: 27px; border: 1px solid #e2e6eb; border-radius: 10px; background: linear-gradient(145deg, #fff, #eff2f5); }
+.approach-flow { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.approach-flow > div { display: flex; width: 95px; min-height: 87px; flex-direction: column; align-items: center; justify-content: center; gap: 11px; border: 1px solid #e0e5eb; border-radius: 8px; background: rgba(255,255,255,.92); box-shadow: 0 7px 20px rgba(25,43,66,.05); }
+.approach-flow > div > span { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 8px; background: #f8f0dc; color: #a77b25; font-size: 16px; }
+.approach-flow > div:nth-of-type(2) > span { background: #e8effb; color: #3467a3; }
+.approach-flow > div:nth-of-type(3) > span { background: #e5f2ea; color: #397955; }
+.approach-flow b { color: #43536a; font-size: 9px; font-weight: 600; }
+.approach-flow > i { color: #b28a3c; font-size: 16px; font-style: normal; }
+.approach-caption { position: relative; z-index: 1; margin-top: 21px; color: #95a1af; font-size: 8px; font-weight: 700; letter-spacing: .14em; text-align: center; }
+.approach-orbit { position: absolute; top: 50%; left: 50%; width: 225px; height: 225px; border: 1px solid rgba(214,173,85,.12); border-radius: 50%; transform: translate(-50%,-55%); }
+.approach-orbit::after { position: absolute; content: ''; inset: 20px; border: 1px solid rgba(52,103,163,.08); border-radius: 50%; }
+.approach-copy h2 { color: #18263a; font-size: clamp(32px, 3.4vw, 43px); }
+.approach-copy h2 span { color: #75849a; }
+.approach-copy > p { max-width: 600px; margin: 18px 0 22px; color: #67768a; font-size: 12px; line-height: 1.85; }
+.approach-points { display: grid; gap: 14px; }
+.approach-points > div { display: flex; gap: 10px; align-items: flex-start; }
+.point-check { display: grid; flex: 0 0 auto; place-items: center; width: 23px; height: 23px; border: 1px solid #e6deca; border-radius: 7px; background: #faf6ea; color: #9a782f; font-size: 8px; font-weight: 700; }
+.approach-points > div > span:last-child { display: flex; flex-direction: column; gap: 3px; }
+.approach-points b { color: #26364a; font-size: 11px; }
+.approach-points small { color: #78869a; font-size: 10px; line-height: 1.55; }
 
 .faq-section { padding: 93px 0 100px; }
 .faq-grid { display: grid; grid-template-columns: .68fr 1.32fr; gap: 90px; }
@@ -227,7 +234,7 @@ h1, h2, h3 { font-family: Manrope, 'Segoe UI', sans-serif; }
   .float-card-bottom { right: -18px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 17px; }
   .section-heading > p { max-width: 590px; }
-  .workflow-grid, .safety-grid { gap: 48px; }
+  .workflow-grid, .approach-grid { gap: 48px; }
   .faq-grid { gap: 46px; }
 }
 
@@ -303,12 +310,14 @@ h1, h2, h3 { font-family: Manrope, 'Segoe UI', sans-serif; }
   .assistant-visual { width: 100%; min-width: 0; min-height: 170px; }
   .feature-card h3 { font-size: 19px; }
   .workflow-section { padding: 69px 0 74px; }
-  .workflow-grid, .safety-grid, .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+  .workflow-grid, .approach-grid, .faq-grid { grid-template-columns: 1fr; gap: 32px; }
   .workflow-copy > p { margin: 15px 0 17px; }
   .step { grid-template-columns: 33px 1fr 16px; gap: 11px; padding: 18px 2px; }
   .safety-section { padding: 67px 0 73px; }
-  .safety-mark { min-height: 210px; }
-  .safety-copy > p { font-size: 11px; }
+  .approach-visual { min-height: 210px; padding: 18px 10px; }
+  .approach-flow { gap: 6px; }
+  .approach-flow > div { width: 88px; min-height: 79px; }
+  .approach-copy > p { font-size: 11px; }
   .faq-section { padding: 67px 0 73px; }
   .faq-grid { gap: 21px; }
   .faq-grid > div:first-child > p { margin-top: 12px; }
